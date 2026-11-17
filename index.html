@@ -141,22 +141,23 @@
   img.logo-craft { height: 38px; }
   .logo-divider { width: 1px; align-self: stretch; min-height: 1.75rem; background: rgba(242, 244, 238, .35); }
   .logo-uw { font-size: .85rem; line-height: 1.2; color: var(--silk-muted); font-weight: 600; max-width: 7.5em; }
-  img.logo-uw { height: 26px; }
+  /* UW and CPI share a height: in the official UW | CPI lockup they are drawn the same size */
+  img.logo-uw, img.logo-cpi { height: 26px; }
   .logos-plate .logo-divider { background: rgba(15, 59, 44, .22); }
   .logos-plate span.logo-craft { color: var(--pcb); }
   .logos-plate span.logo-uw { color: #4A5B53; }
   .footer .logos-plate { padding: .45rem .85rem; }
   .footer img.logo-craft { height: 32px; }
-  .footer img.logo-uw { height: 22px; }
+  .footer img.logo-uw, .footer img.logo-cpi { height: 22px; }
   .footer span.logo-craft { font-size: 1.25rem; }
   @media (max-width: 480px) {
-    .logos-plate { padding: .45rem .8rem; gap: .8rem; }
-    img.logo-craft, .footer img.logo-craft { height: 32px; }
-    img.logo-uw, .footer img.logo-uw { height: 22px; }
+    .logos-plate { padding: .45rem .7rem; gap: .65rem; }
+    img.logo-craft, .footer img.logo-craft { height: 30px; }
+    img.logo-uw, .footer img.logo-uw, img.logo-cpi, .footer img.logo-cpi { height: 20px; }
   }
   @media (max-width: 370px) {
-    img.logo-craft, .footer img.logo-craft { height: 28px; }
-    img.logo-uw, .footer img.logo-uw { height: 19px; }
+    img.logo-craft, .footer img.logo-craft { height: 26px; }
+    img.logo-uw, .footer img.logo-uw, img.logo-cpi, .footer img.logo-cpi { height: 17px; }
   }
 
   .hero-title { margin-top: clamp(1.25rem, 3vw, 2rem); }
@@ -416,6 +417,8 @@
         <img src="assets/craft-logo.png" alt="CRAFT" class="logo-craft" data-fallback="logo-craft">
         <span class="logo-divider" aria-hidden="true"></span>
         <img src="assets/uwaterloo-logo.png" alt="University of Waterloo" class="logo-uw" data-fallback="logo-uw">
+        <span class="logo-divider" aria-hidden="true"></span>
+        <img src="assets/cpi-logo.png" alt="Cybersecurity and Privacy Institute" class="logo-cpi" data-fallback="logo-uw">
       </div>
 
       <div class="hero-title">
@@ -692,7 +695,7 @@
           <h3>Two steps to attend</h3>
           <ol>
             <li><strong>Reserve your seat in this exercise.</strong> You’ll then receive a free INCYBER 2026 access code. The code is only for people registered for this tabletop exercise.</li>
-            <li><strong>Register your code with INCYBER 2026 before the event.</strong> Enter it on the INCYBER registration page to get your conference access.</li>
+            <li><strong>Register your code with INCYBER 2026 before the event.</strong> Enter it on the INCYBER registration page and select a visitor pass to get your conference access.</li>
           </ol>
           <p class="access-warning"><strong>No onsite badging.</strong> Badges will not be issued at the entrance. If you haven’t registered your code with INCYBER in advance, you won’t be able to enter.</p>
           <a class="btn btn-outline" href="https://canada.forum-incyber.com/" data-incyber-link>Register your code with INCYBER</a>
@@ -722,6 +725,8 @@
         <img src="assets/craft-logo.png" alt="CRAFT" class="logo-craft" data-fallback="logo-craft">
         <span class="logo-divider" aria-hidden="true"></span>
         <img src="assets/uwaterloo-logo.png" alt="University of Waterloo" class="logo-uw" data-fallback="logo-uw">
+        <span class="logo-divider" aria-hidden="true"></span>
+        <img src="assets/cpi-logo.png" alt="Cybersecurity and Privacy Institute" class="logo-cpi" data-fallback="logo-uw">
       </div>
     </div>
     <div class="footer-bottom">
