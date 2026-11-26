@@ -119,16 +119,17 @@
   }
 
   /* ---------- Hero ---------- */
-  /* The hero fills the first screen below the menu: top block, chain, bottom block.
-     The chain band takes all spare height, so it stays the centre of the screen. */
+  /* Two columns (title | session card), chain band underneath.
+     Fills one screen minus the menu and the facts strip; the chain takes any spare height. */
   .hero {
     background: var(--pcb); overflow: hidden;
     display: flex; flex-direction: column;
-    /* One screen minus the menu and the facts strip, so the strip shows on the first screen */
     min-height: calc(100vh - 4rem - var(--facts-h)); min-height: calc(100svh - 4rem - var(--facts-h));
-    padding-block: clamp(1.5rem, 3.5vh, 2.5rem) clamp(1.75rem, 4vh, 3rem);
+    padding-block: clamp(1.5rem, 4vh, 3rem) clamp(1.25rem, 3vh, 2.25rem);
   }
   .hero > .wrap { width: 100%; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+
   .logos { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
   /* Full-colour logos sit on a light plate, because blue and black artwork
      disappears on dark green. With white (reversed) logo files, remove the
@@ -160,66 +161,43 @@
     img.logo-uw, .footer img.logo-uw, img.logo-cpi, .footer img.logo-cpi { height: 17px; }
   }
 
-  .hero-title { margin-top: clamp(1.25rem, 3vw, 2rem); }
-  .hero-context { color: var(--silk-muted); font-size: .95rem; margin-bottom: .6rem; }
+  /* Title column */
+  .hero-context { color: var(--silk-muted); font-size: .95rem; margin: clamp(1.25rem, 3vh, 2rem) 0 .6rem; }
   .hero-context a { text-underline-offset: .2em; }
   .hero-context a:hover { color: var(--silk); }
   /* Solid gold label so the format is the first thing people read */
   .hero-kind { display: inline-block; background: var(--gold); color: var(--pcb-deep); font-stretch: 125%; font-weight: 800; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.2; letter-spacing: .07em; text-transform: uppercase; padding: .45rem 1rem .5rem; border-radius: 6px; margin-bottom: 1.1rem; }
   .hero h1 { color: var(--silk); }
-  .hero h1 .t1 { display: block; font-size: clamp(2.75rem, min(7vw, 10vh), 5.25rem); line-height: .98; }
-  .hero h1 .t2 { display: block; margin-top: .9rem; font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 600; font-stretch: 110%; letter-spacing: 0; line-height: 1.2; color: var(--silk); }
-  .hero .lede { color: var(--silk-muted); margin-top: 1rem; max-width: 70ch; }
+  .hero h1 .t1 { display: block; font-size: clamp(2.5rem, min(5.2vw, 9.5vh), 4.5rem); line-height: .98; text-wrap: balance; }
+  .hero h1 .t2 { display: block; margin-top: .9rem; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 600; font-stretch: 110%; letter-spacing: 0; line-height: 1.2; color: var(--silk); }
+  .hero .lede { color: var(--silk-muted); margin-top: 1rem; max-width: 46ch; }
 
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 3rem; align-items: end; }
-  .hero-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.5rem; }
-  .hero-meta dt { font-size: .85rem; color: var(--silk-muted); }
-  .hero-meta dd { font-weight: 650; color: var(--silk); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  /* Session card */
+  .hero-card { background: var(--pcb-deep); border: 1px solid rgba(232, 185, 47, .4); border-radius: 16px; padding: 1.35rem 1.4rem 1.4rem; }
+  .hero-date { font-stretch: 112%; font-weight: 750; font-size: 1.2rem; line-height: 1.3; color: var(--silk); }
+  .hero-venue { color: var(--silk-muted); margin-top: .15rem; }
+  .hero-card-label { margin-top: 1.1rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--silk-muted); }
+  .hero-sessions { margin-top: .35rem; }
+  .hero-sessions .session {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem;
+    padding-block: .6rem; border-top: 1px solid rgba(242, 244, 238, .14);
+    font-size: 1rem; font-weight: 650; color: var(--silk); font-variant-numeric: tabular-nums;
+  }
+  .hero-sessions .session + .session { margin-top: 0; }
+  .hero-sessions .session:last-child { border-bottom: 1px solid rgba(242, 244, 238, .14); }
+  .hero-sessions .session .tag { margin-left: 0; flex: none; }
+  .hero-sessions .session.is-soldout { font-weight: 500; color: var(--silk-muted); }
 
-  .countdown { border: 1px solid rgba(232, 185, 47, .4); border-radius: 14px; padding: 1.25rem 1.5rem; min-width: 18rem; }
-  .countdown-label { font-size: .9rem; color: var(--silk-muted); margin-bottom: .5rem; }
-  .countdown-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
-  .countdown-units div { display: flex; flex-direction: column; }
-  .countdown-units span { font-stretch: 125%; font-weight: 750; font-size: 2.25rem; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
-  .countdown-units small { font-size: .8rem; color: var(--silk-muted); margin-top: .35rem; }
-  .countdown-message { font-weight: 650; font-size: 1.1rem; color: var(--silk); }
+  .countdown { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; margin-top: .85rem; font-size: .9rem; color: var(--silk-muted); }
+  .countdown-units { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .countdown-units span { font-stretch: 112%; font-weight: 750; font-size: 1.3rem; color: var(--gold); }
+  .countdown-units small { font-size: .8rem; margin: 0 .45rem 0 .1rem; }
+  .countdown-units small:last-child { margin-right: 0; }
+  .hero-cta { width: 100%; margin-top: 1rem; }
 
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .countdown { min-width: 0; max-width: 24rem; }
-  }
-  /* Shorter laptop screens: tighten the hero so it and the facts strip fit in one screen */
-  @media (min-width: 861px) and (max-height: 820px) {
-    .hero { padding-block: 1rem 1.25rem; }
-    .hero h1 .t1 { font-size: clamp(2.75rem, min(7vw, 9vh), 5.25rem); }
-    .hero-context { margin-bottom: .4rem; }
-    .hero .chain { margin-block: .75rem; }
-    .hero-title { margin-top: .75rem; }
-    .hero-kind { margin-bottom: .75rem; }
-    .hero .lede { margin-top: .6rem; }
-    .hero h1 .t2 { margin-top: .5rem; }
-    .hero-actions { margin-top: .9rem; }
-    .countdown { padding: .8rem 1.25rem; }
-    .countdown-units span { font-size: 1.85rem; }
-  }
-  /* Very short screens (720px and below) */
-  @media (min-width: 861px) and (max-height: 740px) {
-    .hero .chain { margin-block: .4rem; }
-    .hero .chain svg { height: clamp(56px, 10vh, 140px); }
-    .hero-kind { margin-bottom: .6rem; }
-  }
-  /* Phones: compact label/value rows so the buttons stay on the first screen */
-  @media (max-width: 560px) {
-    .hero-meta { grid-template-columns: 1fr; gap: .4rem; }
-    .hero-meta > div { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); align-items: baseline; }
-    .hero-actions { margin-top: 1.25rem; }
-  }
-
-  /* The chain: a full-bleed band that runs off both edges of the screen.
-     "slice" keeps a fixed height and crops the sides, so the broken link
-     (always in the middle) stays large on every screen size. */
-  .chain { flex: 1 0 auto; display: flex; align-items: center; margin: clamp(1rem, 3.5vh, 3rem) 0; }
+  /* The chain: full-bleed band at the bottom of the hero, cropped at the sides
+     so the broken link (always in the middle) stays large */
+  .chain { flex: 1 0 auto; display: flex; align-items: center; margin: clamp(1rem, 3vh, 2.5rem) 0 0; }
   .chain svg { display: block; width: 100%; height: clamp(56px, min(11vw, 12vh), 140px); overflow: visible; }
   .chain .link { fill: none; stroke: var(--gold); stroke-width: 12; }
   .chain .bar { fill: var(--gold); stroke: var(--pcb); stroke-width: 5; }
@@ -229,6 +207,30 @@
   @keyframes snap { from { transform: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .chain .broken { animation: snap .45s cubic-bezier(.2, 1.6, .4, 1) 1s both; }
+  }
+
+  /* Tablets and phones: one column (title, card, chain) */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { max-width: 26rem; }
+  }
+  @media (max-width: 560px) {
+    .hero-card { padding: 1.1rem 1.15rem 1.2rem; }
+  }
+  /* Short laptop screens: tighten so the hero and the facts strip fit in one screen */
+  @media (min-width: 901px) and (max-height: 820px) {
+    .hero { padding-block: 1rem; }
+    .hero-context { margin: 1rem 0 .4rem; }
+    .hero-kind { margin-bottom: .75rem; }
+    .hero h1 .t1 { font-size: clamp(2.5rem, min(5.2vw, 8.5vh), 4.5rem); }
+    .hero h1 .t2 { margin-top: .5rem; }
+    .hero .lede { margin-top: .6rem; }
+    .hero-card { padding: 1rem 1.25rem 1.15rem; }
+    .hero-sessions .session { padding-block: .45rem; }
+    .chain { margin-top: .75rem; }
+  }
+  @media (min-width: 901px) and (max-height: 740px) {
+    .chain svg { height: clamp(48px, 9vh, 120px); }
   }
 
   /* ---------- Quick facts ---------- */
@@ -387,6 +389,20 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
+  /* Session times with status tags (hero card and Register card) */
+  .session { display: block; }
+  .session + .session { margin-top: .3rem; }
+  .session .tag {
+    display: inline-block; margin-left: .45rem; padding: .1rem .55rem;
+    border-radius: 999px; font-size: .72rem; font-weight: 700; line-height: 1.4;
+    letter-spacing: .04em; text-transform: uppercase; vertical-align: .12em;
+    background: var(--gold); color: var(--pcb-deep);
+  }
+  .session.is-soldout { font-weight: 500; color: var(--muted); }
+  .on-dark .session.is-soldout { color: var(--silk-muted); }
+  .session.is-soldout .tag { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .btn.is-disabled { opacity: .5; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -412,23 +428,41 @@
 
   <!-- 2. Hero -->
   <section class="hero on-dark" id="top" aria-labelledby="title">
-    <div class="wrap hero-top">
-      <div class="logos logos-plate">
-        <img src="assets/craft-logo.png" alt="CRAFT" class="logo-craft" data-fallback="logo-craft">
-        <span class="logo-divider" aria-hidden="true"></span>
-        <img src="assets/uwaterloo-logo.png" alt="University of Waterloo" class="logo-uw" data-fallback="logo-uw">
-        <span class="logo-divider" aria-hidden="true"></span>
-        <img src="assets/cpi-logo.png" alt="Cybersecurity and Privacy Institute" class="logo-cpi" data-fallback="logo-uw">
-      </div>
-
-      <div class="hero-title">
-        <p class="hero-context">A CRAFT session at <a href="https://canada.forum-incyber.com/" data-incyber-link><span data-fill="conference">INCYBER 2026</span></a></p>
+    <div class="wrap hero-grid">
+      <div class="hero-intro">
+        <div class="logos logos-plate">
+          <img src="assets/craft-logo.png" alt="CRAFT" class="logo-craft" data-fallback="logo-craft">
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img src="assets/uwaterloo-logo.png" alt="University of Waterloo" class="logo-uw" data-fallback="logo-uw">
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img src="assets/cpi-logo.png" alt="Cybersecurity and Privacy Institute" class="logo-cpi" data-fallback="logo-uw">
+        </div>
+        <p class="hero-context">Presented by CRAFT at <a href="https://canada.forum-incyber.com/" data-incyber-link><span data-fill="conference">INCYBER 2026</span></a></p>
         <p class="hero-kind">Tabletop exercise</p>
         <h1 id="title" class="display">
           <span class="t1">Broken Chains</span>
           <span class="t2">Malicious Actors in the Supply Chain</span>
         </h1>
         <p class="lede">A 2-hour interactive exercise of hardware and firmware supply-chain attacks.</p>
+      </div>
+
+      <!-- Session card: date, place, sessions, countdown, one button -->
+      <div class="hero-card" role="group" aria-label="Date, place and sessions">
+        <p class="hero-date" data-fill="date">[Date]</p>
+        <p class="hero-venue" data-fill="venue">[Venue]</p>
+        <p class="hero-card-label">Sessions <span aria-hidden="true">·</span> <span data-fill="zone">EST</span></p>
+        <ul class="hero-sessions" data-sessions data-zone="off"></ul>
+        <p class="countdown" id="countdown" hidden>
+          <span id="countdown-label">Starts in</span>
+          <span class="countdown-units" id="countdown-units">
+            <span data-unit="days">00</span><small>d</small>
+            <span data-unit="hours">00</span><small>h</small>
+            <span data-unit="minutes">00</span><small>m</small>
+            <span data-unit="seconds">00</span><small>s</small>
+          </span>
+        </p>
+        <!-- Goes to the Register section first, so people read the access steps before booking -->
+        <a class="btn btn-primary hero-cta" href="#register" data-hero-cta>Register now</a>
       </div>
     </div>
 
@@ -454,35 +488,6 @@
           <rect class="bar" x="1835" y="52" width="150" height="16" rx="8"/>
       </svg>
     </figure>
-
-    <div class="wrap hero-bottom">
-      <div class="hero-grid">
-        <div>
-          <dl class="hero-meta">
-            <div><dt>Date</dt><dd data-fill="date">[Date]</dd></div>
-            <div><dt>Time</dt><dd data-fill="time">[Start–end time]</dd></div>
-            <div><dt>Place</dt><dd data-fill="venue">[Room, venue, city]</dd></div>
-          </dl>
-
-          <div class="hero-actions">
-            <!-- Goes to the Register section first, so people read the access steps before booking -->
-            <a class="btn btn-primary" href="#register">Register now</a>
-            <a class="btn btn-ghost" href="#how">How it works</a>
-          </div>
-        </div>
-
-        <div class="countdown" id="countdown" hidden>
-          <p class="countdown-label" id="countdown-label">Starts in</p>
-          <div class="countdown-units" id="countdown-units">
-            <div><span data-unit="days">00</span><small>days</small></div>
-            <div><span data-unit="hours">00</span><small>hours</small></div>
-            <div><span data-unit="minutes">00</span><small>minutes</small></div>
-            <div><span data-unit="seconds">00</span><small>seconds</small></div>
-          </div>
-          <p class="countdown-message" id="countdown-message" hidden></p>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- Quick facts -->
@@ -688,7 +693,7 @@
       <!-- Anchor target sits on the heading, so "Register" links land just below the menu with the cards in view -->
       <div class="section-head" id="register">
         <h2 id="register-title">Save your seat</h2>
-        <p class="measure">The exercise is hands-on and team-based, so register early to secure your place.</p>
+        <p class="measure" data-session-status>The exercise is hands-on and team-based, so register early to secure your place.</p>
       </div>
       <div class="register-grid">
         <div class="access-note">
@@ -703,12 +708,12 @@
         <div class="details">
           <dl>
             <div><dt>Date</dt><dd data-fill="date">[Date]</dd></div>
-            <div><dt>Time</dt><dd><span data-fill="time">[Start–end time]</span> (120 minutes)</dd></div>
+            <div><dt>Sessions</dt><dd><ul data-sessions></ul></dd></div>
             <div><dt>Location</dt><dd><span data-fill="venue">[Room, building, address]</span></dd></div>
             <div><dt>Prerequisites</dt><dd>No technical background needed.</dd></div>
           </dl>
-          <!-- The only button that opens the external seat registration (CONFIG.registerUrl) -->
-          <a class="btn btn-primary" href="#register" data-register>Reserve your seat</a>
+          <!-- The only button that opens the external seat registration (the open session's registerUrl in CONFIG.sessions) -->
+          <a class="btn btn-primary" href="https://www.eventbrite.com/e/broken-chains-malicious-actors-in-the-supply-chain-tabletop-exercise-tickets-2004149566303" data-register>Reserve your seat</a>
         </div>
       </div>
     </div>
@@ -743,12 +748,18 @@
   const CONFIG = {
     conference: "INCYBER 2026",
     incyberUrl: "https://canada.forum-incyber.com/",   // conference registration / info page
-    start: "2026-12-03T10:00:00-05:00",   // session start, ISO format with UTC offset (-05:00 = Eastern Standard Time)
     durationMinutes: 120,
     timeZone: "America/Toronto",
     timeZoneLabel: "EST",
     venue: "Rogers Centre Ottawa",
-    registerUrl: "https://www.eventbrite.com/e/broken-chains-malicious-actors-in-the-supply-chain-tabletop-exercise-tickets-2004149566303",                        // e.g. "https://forms.example.com/broken-chains"
+    // One entry per session, in time order. Set soldOut: true to close a session.
+    // start: ISO format with UTC offset (-05:00 = Eastern Standard Time)
+    sessions: [
+      { label: "Morning", start: "2026-12-03T10:00:00-05:00", soldOut: true,
+        registerUrl: "https://www.eventbrite.com/e/broken-chains-malicious-actors-in-the-supply-chain-tabletop-exercise-tickets-2004149566303" },
+      { label: "Afternoon", start: "2026-12-03T13:00:00-05:00", soldOut: false,
+        registerUrl: "" }   // paste the afternoon Eventbrite link here
+    ],
     email: "craftq1@uwaterloo.ca",
     craftUrl: ""                            // link for "Learn more about CRAFT"
   };
@@ -770,29 +781,69 @@
   });
 
   (function () {
-    const start = new Date(CONFIG.start);
-    const valid = !isNaN(start);
-    const end = valid ? new Date(start.getTime() + CONFIG.durationMinutes * 60000) : null;
-    const values = { conference: CONFIG.conference, venue: CONFIG.venue, email: CONFIG.email };
+    const dur = CONFIG.durationMinutes * 60000;
+    const sessions = CONFIG.sessions.map(function (s) {
+      const start = new Date(s.start);
+      return Object.assign({}, s, { start: start, end: new Date(start.getTime() + dur) });
+    }).filter(function (s) { return !isNaN(s.start); });
 
-    if (valid) {
-      values.date = new Intl.DateTimeFormat("en-CA", {
-        weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: CONFIG.timeZone
-      }).format(start);
-      const t = new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: CONFIG.timeZone });
-      values.time = t.format(start) + " – " + t.format(end) + " " + CONFIG.timeZoneLabel;
+    const fmtDate = new Intl.DateTimeFormat("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: CONFIG.timeZone });
+    const fmtTime = new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: CONFIG.timeZone });
+    function range(s, zone) {
+      return fmtTime.format(s.start) + " – " + fmtTime.format(s.end) + (zone ? " " + CONFIG.timeZoneLabel : "");
     }
 
+    /* The session new visitors should book: the first one not sold out and not over */
+    const next = sessions.find(function (s) { return !s.soldOut && Date.now() < s.end.getTime(); });
+    const soldOut = sessions.filter(function (s) { return s.soldOut; });
+
+    const values = { conference: CONFIG.conference, venue: CONFIG.venue, email: CONFIG.email, zone: CONFIG.timeZoneLabel };
+    if (sessions.length) values.date = fmtDate.format(sessions[0].start);
     document.querySelectorAll("[data-fill]").forEach(function (el) {
       const v = values[el.dataset.fill];
       if (v) el.textContent = v;
     });
 
-    if (CONFIG.registerUrl) {
-      document.querySelectorAll("[data-register]").forEach(function (a) {
-        a.href = CONFIG.registerUrl; a.target = "_blank"; a.rel = "noopener";
-      });
+    /* Session rows: time + status tag. data-zone="off" leaves out "EST" (the hero card says it once) */
+    document.querySelectorAll("[data-sessions]").forEach(function (box) {
+      const zone = box.dataset.zone !== "off";
+      const tagName = box.tagName === "UL" ? "li" : "span";
+      box.replaceChildren(...sessions.map(function (s) {
+        const line = document.createElement(tagName);
+        line.className = "session" + (s.soldOut ? " is-soldout" : "");
+        const time = document.createElement("span");
+        time.textContent = range(s, zone);
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = s.soldOut ? "Sold out" : "Available";
+        line.append(time, " ", tag);
+        return line;
+      }));
+    });
+
+    /* Status line above the registration cards */
+    const status = document.querySelector("[data-session-status]");
+    if (status && soldOut.length && next) {
+      status.textContent = "The " + soldOut.map(function (s) { return s.label.toLowerCase(); }).join(" and ") +
+        " session is sold out. Seats remain in the " + next.label.toLowerCase() +
+        " session (" + range(next, true) + "), so register soon.";
     }
+
+    /* Hero button names the open session; it still scrolls to the access steps */
+    const cta = document.querySelector("[data-hero-cta]");
+    if (cta) cta.textContent = next ? "Register for " + fmtTime.format(next.start) : "Sold out: see details";
+
+    /* Booking button in the Register section goes to the open session */
+    document.querySelectorAll("[data-register]").forEach(function (a) {
+      if (!next) {
+        a.removeAttribute("href"); a.setAttribute("aria-disabled", "true");
+        a.classList.add("is-disabled"); a.textContent = "All sessions sold out";
+        return;
+      }
+      a.textContent = "Reserve your seat (" + fmtTime.format(next.start) + ")";
+      if (next.registerUrl) { a.href = next.registerUrl; a.target = "_blank"; a.rel = "noopener"; }
+    });
+
     const mail = document.querySelector("[data-mail]");
     if (mail && CONFIG.email.indexOf("@") > -1) mail.href = "mailto:" + CONFIG.email;
     const craft = document.querySelector("[data-craft-link]");
@@ -804,34 +855,29 @@
       if (CONFIG.incyberUrl) a.href = CONFIG.incyberUrl;
       a.target = "_blank"; a.rel = "noopener";
     });
-    document.getElementById("year").textContent = valid ? start.getFullYear() : new Date().getFullYear();
+    document.getElementById("year").textContent = sessions.length ? sessions[0].start.getFullYear() : new Date().getFullYear();
 
-    /* Countdown */
+    /* Countdown (days, hours, minutes, seconds) to the open session, or the last session if all are sold out */
+    const target = next || sessions[sessions.length - 1];
     const box = document.getElementById("countdown");
-    if (!valid) return;
-    box.hidden = false;
-    const units = document.getElementById("countdown-units");
+    if (!target || !box) return;
+    const start = target.start.getTime(), end = target.end.getTime();
     const label = document.getElementById("countdown-label");
-    const msg = document.getElementById("countdown-message");
+    const units = document.getElementById("countdown-units");
     const els = {};
     box.querySelectorAll("[data-unit]").forEach(function (s) { els[s.dataset.unit] = s; });
     const pad = function (n) { return String(n).padStart(2, "0"); };
+    label.textContent = fmtTime.format(target.start) + " starts in";
+    box.hidden = false;
 
     function tick() {
       const now = Date.now();
-      if (now >= end.getTime()) {
-        label.textContent = "Session ended";
-        units.hidden = true; msg.hidden = false;
-        msg.textContent = "Thank you for taking part.";
-        return false;
+      if (now >= start) {
+        units.hidden = true;
+        label.textContent = now < end ? "Happening now" : "Session ended. Thank you for taking part.";
+        return now < end;
       }
-      if (now >= start.getTime()) {
-        label.textContent = "Happening now";
-        units.hidden = true; msg.hidden = false;
-        msg.textContent = "The exercise is under way.";
-        return true;
-      }
-      let s = Math.floor((start.getTime() - now) / 1000);
+      let s = Math.floor((start - now) / 1000);
       els.days.textContent = pad(Math.floor(s / 86400)); s %= 86400;
       els.hours.textContent = pad(Math.floor(s / 3600)); s %= 3600;
       els.minutes.textContent = pad(Math.floor(s / 60));
